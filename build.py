@@ -32,7 +32,7 @@ def md(text):
         s = html.escape(s, quote=False)
         s = re.sub(r'\[להשלים[^\]]*\]', MISSING, s)
         s = s.replace(EMAIL, f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
-        s = re.sub(r'\(/(privacy|terms|accessibility|lead-privacy)\)', r'(<a href="/\1/">leadivo.co.il/\1</a>)', s)
+        s = re.sub(r'\(/(privacy|terms|accessibility|lead-privacy|delete-data)\)', r'(<a href="/\1/">leadivo.co.il/\1</a>)', s)
         return s
     while i < len(lines):
         l = lines[i].strip()
@@ -57,7 +57,7 @@ def md(text):
     return '\n'.join(out)
 
 def page(path, title, body, desc):
-    nav = '<nav class="docs" aria-label="מסמכים"><a href="/">דף הבית</a><a href="/terms/">תנאי שימוש</a><a href="/privacy/">מדיניות פרטיות</a><a href="/accessibility/">הצהרת נגישות</a><a href="mailto:%s">צור קשר</a></nav>' % EMAIL
+    nav = '<nav class="docs" aria-label="מסמכים"><a href="/">דף הבית</a><a href="/terms/">תנאי שימוש</a><a href="/privacy/">מדיניות פרטיות</a><a href="/accessibility/">הצהרת נגישות</a><a href="/delete-data/">מחיקת מידע</a><a href="mailto:%s">צור קשר</a></nav>' % EMAIL
     doc = f'''<!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
@@ -77,11 +77,13 @@ def legal(path, title, desc, text):
 TERMS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'texts/terms.md'), encoding='utf-8').read()
 PRIVACY = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'texts/privacy.md'), encoding='utf-8').read()
 ACCESS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'texts/accessibility.md'), encoding='utf-8').read()
+DELETE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'texts/delete-data.md'), encoding='utf-8').read()
 LEADS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'texts/lead-privacy.md'), encoding='utf-8').read()
 
 legal('terms/index.html', 'תנאי שימוש', 'תנאי השימוש באפליקציית Leadivo', TERMS)
 legal('privacy/index.html', 'מדיניות פרטיות', 'מדיניות הפרטיות של אפליקציית Leadivo', PRIVACY)
 legal('accessibility/index.html', 'הצהרת נגישות', 'הצהרת הנגישות של אפליקציית Leadivo', ACCESS)
+legal('delete-data/index.html', 'מחיקת החשבון והמידע', 'איך מוחקים את החשבון ואת המידע ב־Leadivo', DELETE)
 legal('lead-privacy/index.html', 'פרטיות בטופס השארת פרטים', 'מה קורה לפרטים שהשארתם בטופס של עסק שמפרסם עם Leadivo', LEADS)
 page('index.html', 'Leadivo – שיווק ברשתות לעסקים קטנים', '''
 <section class="hero"><h1>שיווק ברשתות, בלי להיות משווקים</h1>
